@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.pi-subagents/
+.coverage
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+control-surface-demo/
+.control-surface-runtime/

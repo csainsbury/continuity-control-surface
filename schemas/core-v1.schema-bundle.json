@@ -1,0 +1,2280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "bundle_version": "0.2.0",
+  "canonical_event": {
+    "$defs": {
+      "ActorSnapshot": {
+        "additionalProperties": false,
+        "properties": {
+          "harness": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Harness"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Model"
+          },
+          "type": {
+            "enum": [
+              "human",
+              "agent",
+              "system"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "ActorSnapshot",
+        "type": "object"
+      },
+      "EvidenceRef": {
+        "additionalProperties": false,
+        "properties": {
+          "content_hash": {
+            "anyOf": [
+              {
+                "pattern": "^sha256:[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Content Hash"
+          },
+          "description": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Description",
+            "type": "string"
+          },
+          "evidence_id": {
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "location": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Location",
+            "type": "string"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "title": "Metadata",
+            "type": "object"
+          },
+          "type": {
+            "enum": [
+              "commit",
+              "diff",
+              "file",
+              "test",
+              "benchmark",
+              "log",
+              "dataset",
+              "url",
+              "session",
+              "manual_note"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "type",
+          "location",
+          "description"
+        ],
+        "title": "EvidenceRef",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "actor_id": {
+        "title": "Actor Id",
+        "type": "string"
+      },
+      "actor_snapshot": {
+        "$ref": "#/$defs/ActorSnapshot"
+      },
+      "confidence": {
+        "default": "asserted",
+        "enum": [
+          "asserted",
+          "observed",
+          "tested",
+          "accepted",
+          "validated",
+          "provisional",
+          "superseded"
+        ],
+        "title": "Confidence",
+        "type": "string"
+      },
+      "event_id": {
+        "title": "Event Id",
+        "type": "string"
+      },
+      "event_type": {
+        "title": "Event Type",
+        "type": "string"
+      },
+      "evidence_refs": {
+        "items": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "maxItems": 100,
+        "title": "Evidence Refs",
+        "type": "array"
+      },
+      "host_id": {
+        "title": "Host Id",
+        "type": "string"
+      },
+      "host_sequence": {
+        "exclusiveMinimum": 0,
+        "title": "Host Sequence",
+        "type": "integer"
+      },
+      "human_review_required": {
+        "default": false,
+        "title": "Human Review Required",
+        "type": "boolean"
+      },
+      "idempotency_key": {
+        "maxLength": 200,
+        "minLength": 1,
+        "title": "Idempotency Key",
+        "type": "string"
+      },
+      "occurred_at": {
+        "format": "date-time",
+        "title": "Occurred At",
+        "type": "string"
+      },
+      "payload": {
+        "additionalProperties": true,
+        "title": "Payload",
+        "type": "object"
+      },
+      "project_id": {
+        "title": "Project Id",
+        "type": "string"
+      },
+      "recorded_at": {
+        "format": "date-time",
+        "title": "Recorded At",
+        "type": "string"
+      },
+      "repository_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Repository Id"
+      },
+      "schema_version": {
+        "const": 1,
+        "default": 1,
+        "title": "Schema Version",
+        "type": "integer"
+      },
+      "session_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Session Id"
+      },
+      "supersedes": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 100,
+        "title": "Supersedes",
+        "type": "array"
+      },
+      "task_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Task Id"
+      },
+      "workspace_id": {
+        "title": "Workspace Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "event_type",
+      "workspace_id",
+      "project_id",
+      "host_id",
+      "actor_id",
+      "actor_snapshot",
+      "occurred_at",
+      "idempotency_key",
+      "payload",
+      "event_id",
+      "recorded_at",
+      "host_sequence"
+    ],
+    "title": "CanonicalEvent",
+    "type": "object"
+  },
+  "compatibility_payloads": {
+    "core.attempt.recorded": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_id": {
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "conditions": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Conditions",
+          "type": "array"
+        },
+        "failure_reason": {
+          "anyOf": [
+            {
+              "maxLength": 4000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Failure Reason"
+        },
+        "method": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Method",
+          "type": "string"
+        },
+        "objective": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Objective",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "succeeded",
+            "failed",
+            "inconclusive"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "result": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Result",
+          "type": "string"
+        },
+        "retry_when": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Retry When",
+          "type": "array"
+        }
+      },
+      "required": [
+        "attempt_id",
+        "objective",
+        "method",
+        "result",
+        "outcome"
+      ],
+      "title": "AttemptRecorded",
+      "type": "object"
+    },
+    "core.decision.accepted": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_basis": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Acceptance Basis",
+          "type": "string"
+        },
+        "decision_id": {
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "proposal_event_id": {
+          "title": "Proposal Event Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision_id",
+        "proposal_event_id",
+        "acceptance_basis"
+      ],
+      "title": "DecisionAccepted",
+      "type": "object"
+    },
+    "core.decision.proposed": {
+      "$defs": {
+        "Alternative": {
+          "additionalProperties": false,
+          "properties": {
+            "option": {
+              "maxLength": 4000,
+              "minLength": 1,
+              "title": "Option",
+              "type": "string"
+            },
+            "rejected_because": {
+              "anyOf": [
+                {
+                  "maxLength": 4000,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Rejected Because"
+            }
+          },
+          "required": [
+            "option"
+          ],
+          "title": "Alternative",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "alternatives_considered": {
+          "items": {
+            "$ref": "#/$defs/Alternative"
+          },
+          "maxItems": 20,
+          "title": "Alternatives Considered",
+          "type": "array"
+        },
+        "consequences": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Consequences",
+          "type": "array"
+        },
+        "decision": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Decision",
+          "type": "string"
+        },
+        "decision_id": {
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "question": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "rationale": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Rationale",
+          "type": "array"
+        },
+        "reversibility": {
+          "default": "moderate",
+          "enum": [
+            "easy",
+            "moderate",
+            "hard",
+            "irreversible"
+          ],
+          "title": "Reversibility",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision_id",
+        "subject",
+        "question",
+        "decision",
+        "rationale"
+      ],
+      "title": "DecisionProposed",
+      "type": "object"
+    },
+    "core.decision.required": {
+      "$defs": {
+        "DecisionOption": {
+          "additionalProperties": false,
+          "properties": {
+            "benefits": {
+              "items": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 50,
+              "title": "Benefits",
+              "type": "array"
+            },
+            "costs": {
+              "items": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 50,
+              "title": "Costs",
+              "type": "array"
+            },
+            "option": {
+              "maxLength": 4000,
+              "minLength": 1,
+              "title": "Option",
+              "type": "string"
+            }
+          },
+          "required": [
+            "option"
+          ],
+          "title": "DecisionOption",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "agent_recommendation": {
+          "anyOf": [
+            {
+              "maxLength": 4000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agent Recommendation"
+        },
+        "blocked_task_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Blocked Task Ids",
+          "type": "array"
+        },
+        "consequence_of_deferral": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Consequence Of Deferral",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/DecisionOption"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Options",
+          "type": "array"
+        },
+        "question": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "required_by": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required By"
+        },
+        "severity": {
+          "default": "medium",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "question",
+        "options",
+        "consequence_of_deferral"
+      ],
+      "title": "DecisionRequired",
+      "type": "object"
+    },
+    "core.finding.recorded": {
+      "additionalProperties": false,
+      "properties": {
+        "epistemic_status": {
+          "enum": [
+            "asserted",
+            "observed",
+            "tested",
+            "accepted",
+            "validated",
+            "superseded"
+          ],
+          "title": "Epistemic Status",
+          "type": "string"
+        },
+        "finding_id": {
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "implications": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Implications",
+          "type": "array"
+        },
+        "requires_follow_up": {
+          "default": false,
+          "title": "Requires Follow Up",
+          "type": "boolean"
+        },
+        "statement": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "finding_id",
+        "statement",
+        "epistemic_status"
+      ],
+      "title": "FindingRecorded",
+      "type": "object"
+    },
+    "core.milestone.completed": {
+      "additionalProperties": false,
+      "properties": {
+        "milestone_id": {
+          "title": "Milestone Id",
+          "type": "string"
+        },
+        "outcome": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Outcome",
+          "type": "string"
+        }
+      },
+      "required": [
+        "milestone_id",
+        "outcome"
+      ],
+      "title": "MilestoneCompleted",
+      "type": "object"
+    },
+    "core.milestone.started": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_criteria": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "milestone_id": {
+          "title": "Milestone Id",
+          "type": "string"
+        },
+        "objective": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Objective",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "milestone_id",
+        "title",
+        "objective",
+        "acceptance_criteria"
+      ],
+      "title": "MilestoneStarted",
+      "type": "object"
+    },
+    "core.project.created": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "purpose": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "stable_constraints": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Stable Constraints",
+          "type": "array"
+        },
+        "tags": {
+          "items": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Tags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "purpose"
+      ],
+      "title": "ProjectCreated",
+      "type": "object"
+    },
+    "core.project.updated": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        {
+          "properties": {
+            "purpose": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "purpose"
+          ]
+        },
+        {
+          "properties": {
+            "stable_constraints": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "stable_constraints"
+          ]
+        }
+      ],
+      "minProperties": 1,
+      "properties": {
+        "purpose": {
+          "anyOf": [
+            {
+              "maxLength": 4000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purpose"
+        },
+        "stable_constraints": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stable Constraints"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "active",
+                "paused",
+                "completed",
+                "archived"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        }
+      },
+      "title": "ProjectUpdated",
+      "type": "object"
+    },
+    "core.session.handoff": {
+      "$defs": {
+        "ChangeRef": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "maxLength": 1000,
+              "minLength": 1,
+              "title": "Path",
+              "type": "string"
+            },
+            "summary": {
+              "maxLength": 4000,
+              "minLength": 1,
+              "title": "Summary",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "summary"
+          ],
+          "title": "ChangeRef",
+          "type": "object"
+        },
+        "TestRef": {
+          "additionalProperties": false,
+          "properties": {
+            "command": {
+              "maxLength": 1000,
+              "minLength": 1,
+              "title": "Command",
+              "type": "string"
+            },
+            "evidence_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Evidence Id"
+            },
+            "result": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Result",
+              "type": "string"
+            }
+          },
+          "required": [
+            "command",
+            "result"
+          ],
+          "title": "TestRef",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "attempt_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Attempt Event Ids",
+          "type": "array"
+        },
+        "changes": {
+          "items": {
+            "$ref": "#/$defs/ChangeRef"
+          },
+          "maxItems": 100,
+          "title": "Changes",
+          "type": "array"
+        },
+        "completed": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Completed",
+          "type": "array"
+        },
+        "decision_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Decision Event Ids",
+          "type": "array"
+        },
+        "finding_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Finding Event Ids",
+          "type": "array"
+        },
+        "human_review_required": {
+          "default": false,
+          "title": "Human Review Required",
+          "type": "boolean"
+        },
+        "objective": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Objective",
+          "type": "string"
+        },
+        "recommended_next_actions": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Recommended Next Actions",
+          "type": "array"
+        },
+        "task_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Task Event Ids",
+          "type": "array"
+        },
+        "tests": {
+          "items": {
+            "$ref": "#/$defs/TestRef"
+          },
+          "maxItems": 100,
+          "title": "Tests",
+          "type": "array"
+        },
+        "unresolved_questions": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Unresolved Questions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "objective"
+      ],
+      "title": "SessionHandoff",
+      "type": "object"
+    },
+    "core.task.created": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_criteria": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "milestone_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Milestone Id"
+        },
+        "objective": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Objective",
+          "type": "string"
+        },
+        "owner_id": {
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "owner_type": {
+          "enum": [
+            "human",
+            "agent",
+            "system"
+          ],
+          "title": "Owner Type",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "ready",
+            "active",
+            "blocked",
+            "review",
+            "completed",
+            "abandoned"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "title",
+        "objective",
+        "acceptance_criteria",
+        "status",
+        "owner_type",
+        "owner_id"
+      ],
+      "title": "TaskCreated",
+      "type": "object"
+    },
+    "core.task.status_changed": {
+      "additionalProperties": false,
+      "properties": {
+        "blocked_by_request_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Blocked By Request Ids",
+          "type": "array"
+        },
+        "from_status": {
+          "enum": [
+            "pending",
+            "ready",
+            "active",
+            "blocked",
+            "review",
+            "completed",
+            "abandoned"
+          ],
+          "title": "From Status",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "to_status": {
+          "enum": [
+            "pending",
+            "ready",
+            "active",
+            "blocked",
+            "review",
+            "completed",
+            "abandoned"
+          ],
+          "title": "To Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "from_status",
+        "to_status",
+        "reason"
+      ],
+      "title": "TaskStatusChanged",
+      "type": "object"
+    }
+  },
+  "event_draft": {
+    "$defs": {
+      "ActorSnapshot": {
+        "additionalProperties": false,
+        "properties": {
+          "harness": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Harness"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Model"
+          },
+          "type": {
+            "enum": [
+              "human",
+              "agent",
+              "system"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "ActorSnapshot",
+        "type": "object"
+      },
+      "EvidenceRef": {
+        "additionalProperties": false,
+        "properties": {
+          "content_hash": {
+            "anyOf": [
+              {
+                "pattern": "^sha256:[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Content Hash"
+          },
+          "description": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Description",
+            "type": "string"
+          },
+          "evidence_id": {
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "location": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Location",
+            "type": "string"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "title": "Metadata",
+            "type": "object"
+          },
+          "type": {
+            "enum": [
+              "commit",
+              "diff",
+              "file",
+              "test",
+              "benchmark",
+              "log",
+              "dataset",
+              "url",
+              "session",
+              "manual_note"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "type",
+          "location",
+          "description"
+        ],
+        "title": "EvidenceRef",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "actor_id": {
+        "title": "Actor Id",
+        "type": "string"
+      },
+      "actor_snapshot": {
+        "$ref": "#/$defs/ActorSnapshot"
+      },
+      "confidence": {
+        "default": "asserted",
+        "enum": [
+          "asserted",
+          "observed",
+          "tested",
+          "accepted",
+          "validated",
+          "provisional",
+          "superseded"
+        ],
+        "title": "Confidence",
+        "type": "string"
+      },
+      "event_type": {
+        "title": "Event Type",
+        "type": "string"
+      },
+      "evidence_refs": {
+        "items": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "maxItems": 100,
+        "title": "Evidence Refs",
+        "type": "array"
+      },
+      "host_id": {
+        "title": "Host Id",
+        "type": "string"
+      },
+      "human_review_required": {
+        "default": false,
+        "title": "Human Review Required",
+        "type": "boolean"
+      },
+      "idempotency_key": {
+        "maxLength": 200,
+        "minLength": 1,
+        "title": "Idempotency Key",
+        "type": "string"
+      },
+      "occurred_at": {
+        "format": "date-time",
+        "title": "Occurred At",
+        "type": "string"
+      },
+      "payload": {
+        "additionalProperties": true,
+        "title": "Payload",
+        "type": "object"
+      },
+      "project_id": {
+        "title": "Project Id",
+        "type": "string"
+      },
+      "repository_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Repository Id"
+      },
+      "schema_version": {
+        "const": 1,
+        "default": 1,
+        "title": "Schema Version",
+        "type": "integer"
+      },
+      "session_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Session Id"
+      },
+      "supersedes": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 100,
+        "title": "Supersedes",
+        "type": "array"
+      },
+      "task_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Task Id"
+      },
+      "workspace_id": {
+        "title": "Workspace Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "event_type",
+      "workspace_id",
+      "project_id",
+      "host_id",
+      "actor_id",
+      "actor_snapshot",
+      "occurred_at",
+      "idempotency_key",
+      "payload"
+    ],
+    "title": "EventDraft",
+    "type": "object"
+  },
+  "payloads": {
+    "core.attempt.recorded": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_id": {
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "conditions": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Conditions",
+          "type": "array"
+        },
+        "failure_reason": {
+          "anyOf": [
+            {
+              "maxLength": 4000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Failure Reason"
+        },
+        "method": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Method",
+          "type": "string"
+        },
+        "objective": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Objective",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "succeeded",
+            "failed",
+            "inconclusive"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "result": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Result",
+          "type": "string"
+        },
+        "retry_when": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Retry When",
+          "type": "array"
+        }
+      },
+      "required": [
+        "attempt_id",
+        "objective",
+        "method",
+        "result",
+        "outcome"
+      ],
+      "title": "AttemptRecorded",
+      "type": "object"
+    },
+    "core.decision.accepted": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_basis": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Acceptance Basis",
+          "type": "string"
+        },
+        "decision_id": {
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "proposal_event_id": {
+          "title": "Proposal Event Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision_id",
+        "proposal_event_id",
+        "acceptance_basis"
+      ],
+      "title": "DecisionAccepted",
+      "type": "object"
+    },
+    "core.decision.proposed": {
+      "$defs": {
+        "Alternative": {
+          "additionalProperties": false,
+          "properties": {
+            "option": {
+              "maxLength": 4000,
+              "minLength": 1,
+              "title": "Option",
+              "type": "string"
+            },
+            "rejected_because": {
+              "anyOf": [
+                {
+                  "maxLength": 4000,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Rejected Because"
+            }
+          },
+          "required": [
+            "option"
+          ],
+          "title": "Alternative",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Stricter write contract; canonical reads retain 0.1.0 empty-rationale compatibility.",
+      "properties": {
+        "alternatives_considered": {
+          "items": {
+            "$ref": "#/$defs/Alternative"
+          },
+          "maxItems": 20,
+          "title": "Alternatives Considered",
+          "type": "array"
+        },
+        "consequences": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Consequences",
+          "type": "array"
+        },
+        "decision": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Decision",
+          "type": "string"
+        },
+        "decision_id": {
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "question": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "rationale": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Rationale",
+          "type": "array"
+        },
+        "reversibility": {
+          "default": "moderate",
+          "enum": [
+            "easy",
+            "moderate",
+            "hard",
+            "irreversible"
+          ],
+          "title": "Reversibility",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision_id",
+        "subject",
+        "question",
+        "decision",
+        "rationale"
+      ],
+      "title": "DecisionProposedDraft",
+      "type": "object"
+    },
+    "core.decision.required": {
+      "$defs": {
+        "DecisionOption": {
+          "additionalProperties": false,
+          "properties": {
+            "benefits": {
+              "items": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 50,
+              "title": "Benefits",
+              "type": "array"
+            },
+            "costs": {
+              "items": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 50,
+              "title": "Costs",
+              "type": "array"
+            },
+            "option": {
+              "maxLength": 4000,
+              "minLength": 1,
+              "title": "Option",
+              "type": "string"
+            }
+          },
+          "required": [
+            "option"
+          ],
+          "title": "DecisionOption",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "agent_recommendation": {
+          "anyOf": [
+            {
+              "maxLength": 4000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agent Recommendation"
+        },
+        "blocked_task_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Blocked Task Ids",
+          "type": "array"
+        },
+        "consequence_of_deferral": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Consequence Of Deferral",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/DecisionOption"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Options",
+          "type": "array"
+        },
+        "question": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "required_by": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required By"
+        },
+        "severity": {
+          "default": "medium",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "question",
+        "options",
+        "consequence_of_deferral"
+      ],
+      "title": "DecisionRequired",
+      "type": "object"
+    },
+    "core.finding.recorded": {
+      "additionalProperties": false,
+      "properties": {
+        "epistemic_status": {
+          "enum": [
+            "asserted",
+            "observed",
+            "tested",
+            "accepted",
+            "validated",
+            "superseded"
+          ],
+          "title": "Epistemic Status",
+          "type": "string"
+        },
+        "finding_id": {
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "implications": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Implications",
+          "type": "array"
+        },
+        "requires_follow_up": {
+          "default": false,
+          "title": "Requires Follow Up",
+          "type": "boolean"
+        },
+        "statement": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "finding_id",
+        "statement",
+        "epistemic_status"
+      ],
+      "title": "FindingRecorded",
+      "type": "object"
+    },
+    "core.milestone.completed": {
+      "additionalProperties": false,
+      "properties": {
+        "milestone_id": {
+          "title": "Milestone Id",
+          "type": "string"
+        },
+        "outcome": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Outcome",
+          "type": "string"
+        }
+      },
+      "required": [
+        "milestone_id",
+        "outcome"
+      ],
+      "title": "MilestoneCompleted",
+      "type": "object"
+    },
+    "core.milestone.started": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_criteria": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "milestone_id": {
+          "title": "Milestone Id",
+          "type": "string"
+        },
+        "objective": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Objective",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "milestone_id",
+        "title",
+        "objective",
+        "acceptance_criteria"
+      ],
+      "title": "MilestoneStarted",
+      "type": "object"
+    },
+    "core.project.created": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "purpose": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "stable_constraints": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Stable Constraints",
+          "type": "array"
+        },
+        "tags": {
+          "items": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Tags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "purpose"
+      ],
+      "title": "ProjectCreated",
+      "type": "object"
+    },
+    "core.project.updated": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        {
+          "properties": {
+            "purpose": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "purpose"
+          ]
+        },
+        {
+          "properties": {
+            "stable_constraints": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "stable_constraints"
+          ]
+        }
+      ],
+      "minProperties": 1,
+      "properties": {
+        "purpose": {
+          "anyOf": [
+            {
+              "maxLength": 4000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purpose"
+        },
+        "stable_constraints": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stable Constraints"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "active",
+                "paused",
+                "completed",
+                "archived"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        }
+      },
+      "title": "ProjectUpdated",
+      "type": "object"
+    },
+    "core.session.handoff": {
+      "$defs": {
+        "ChangeRef": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "maxLength": 1000,
+              "minLength": 1,
+              "title": "Path",
+              "type": "string"
+            },
+            "summary": {
+              "maxLength": 4000,
+              "minLength": 1,
+              "title": "Summary",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "summary"
+          ],
+          "title": "ChangeRef",
+          "type": "object"
+        },
+        "TestRef": {
+          "additionalProperties": false,
+          "properties": {
+            "command": {
+              "maxLength": 1000,
+              "minLength": 1,
+              "title": "Command",
+              "type": "string"
+            },
+            "evidence_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Evidence Id"
+            },
+            "result": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Result",
+              "type": "string"
+            }
+          },
+          "required": [
+            "command",
+            "result"
+          ],
+          "title": "TestRef",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "attempt_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Attempt Event Ids",
+          "type": "array"
+        },
+        "changes": {
+          "items": {
+            "$ref": "#/$defs/ChangeRef"
+          },
+          "maxItems": 100,
+          "title": "Changes",
+          "type": "array"
+        },
+        "completed": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Completed",
+          "type": "array"
+        },
+        "decision_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Decision Event Ids",
+          "type": "array"
+        },
+        "finding_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Finding Event Ids",
+          "type": "array"
+        },
+        "human_review_required": {
+          "default": false,
+          "title": "Human Review Required",
+          "type": "boolean"
+        },
+        "objective": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Objective",
+          "type": "string"
+        },
+        "recommended_next_actions": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Recommended Next Actions",
+          "type": "array"
+        },
+        "task_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Task Event Ids",
+          "type": "array"
+        },
+        "tests": {
+          "items": {
+            "$ref": "#/$defs/TestRef"
+          },
+          "maxItems": 100,
+          "title": "Tests",
+          "type": "array"
+        },
+        "unresolved_questions": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Unresolved Questions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "objective"
+      ],
+      "title": "SessionHandoff",
+      "type": "object"
+    },
+    "core.task.created": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_criteria": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "milestone_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Milestone Id"
+        },
+        "objective": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Objective",
+          "type": "string"
+        },
+        "owner_id": {
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "owner_type": {
+          "enum": [
+            "human",
+            "agent",
+            "system"
+          ],
+          "title": "Owner Type",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "ready",
+            "active",
+            "blocked",
+            "review",
+            "completed",
+            "abandoned"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "title",
+        "objective",
+        "acceptance_criteria",
+        "status",
+        "owner_type",
+        "owner_id"
+      ],
+      "title": "TaskCreated",
+      "type": "object"
+    },
+    "core.task.status_changed": {
+      "additionalProperties": false,
+      "properties": {
+        "blocked_by_request_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Blocked By Request Ids",
+          "type": "array"
+        },
+        "from_status": {
+          "enum": [
+            "pending",
+            "ready",
+            "active",
+            "blocked",
+            "review",
+            "completed",
+            "abandoned"
+          ],
+          "title": "From Status",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "to_status": {
+          "enum": [
+            "pending",
+            "ready",
+            "active",
+            "blocked",
+            "review",
+            "completed",
+            "abandoned"
+          ],
+          "title": "To Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "from_status",
+        "to_status",
+        "reason"
+      ],
+      "title": "TaskStatusChanged",
+      "type": "object"
+    }
+  },
+  "title": "PCCP core v1 prototype schema bundle"
+}
